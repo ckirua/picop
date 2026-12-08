@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [3.13.1] — 2026-12-08 — Measured consumer migration catalog
 
 ### Documentation
 - Reconcile release and agent guidance with wheel plus sdist publication, clarify release/major-version readiness evidence, and refresh consumer discovery and maintainer documentation. No API or version change.

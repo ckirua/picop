@@ -32,7 +32,7 @@ PyPI distribution name and import package are both **`picop`**.
 ### From PyPI
 
 ```bash
-pip install "picop==3.13.0"
+pip install "picop==3.13.1"
 ```
 
 Build deps (`setuptools`, `wheel`, `Cython>=3.3.0`, `picobuild`) are pulled via `pyproject.toml` `[build-system]`. Source installs need a C toolchain; UUID entropy uses the operating system (BCrypt on Windows, `/dev/urandom` elsewhere), with no third-party library linked. Compile extensions separately for each interpreter ABI; regular and free-threaded binaries are not interchangeable.
@@ -40,7 +40,7 @@ Build deps (`setuptools`, `wheel`, `Cython>=3.3.0`, `picobuild`) are pulled via 
 ### From git (users)
 
 ```bash
-pip install "picop @ git+https://github.com/ckirua/picop.git@picop-v3.13.0"
+pip install "picop @ git+https://github.com/ckirua/picop.git@picop-v3.13.1"
 # or unpinned tip of main:
 # pip install "picop @ git+https://github.com/ckirua/picop.git"
 ```
@@ -151,7 +151,7 @@ python examples/pydict.py
 
 ## Compatibility
 
-**1.0 policy:** **Core** (`picop.__all__` + `picop.hot`) and documented cimport contracts are frozen. Soft aliases were removed in **0.3**. Protocols / Runtime remain provisional under minors. See [`docs/RELEASE.md`](docs/RELEASE.md). Semantic twins like `dict_len`/`dict_size` stay dual (never identity-aliased). The 3.0 migration is complete; current stable is 3.13.0.
+**1.0 policy:** **Core** (`picop.__all__` + `picop.hot`) and documented cimport contracts are frozen. Soft aliases were removed in **0.3**. Protocols / Runtime remain provisional under minors. See [`docs/RELEASE.md`](docs/RELEASE.md). Semantic twins like `dict_len`/`dict_size` stay dual (never identity-aliased). The 3.0 migration is complete; current stable is 3.13.1.
 
 Product tiers (Core / Protocols / Runtime): [`COVERAGE.md`](COVERAGE.md).
 

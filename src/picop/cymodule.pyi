@@ -72,7 +72,7 @@ def mod_import_object(name: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``__import__(name)`` (Tier A 1.94x);
+    Slower than the plain-Python equivalent ``__import__(name)`` (Tier A 1.95x);
     module plumbing for embedding code.
     """
     ...

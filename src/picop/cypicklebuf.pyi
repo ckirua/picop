@@ -5,7 +5,7 @@ def pickle_buffer_from_object(obj: object) -> object:
 
     Notes
     -----
-    Mixed Tier A parity: 1.96x (bytearray n=248), 1.14x (bytearray n=4096), 1.51x
+    Mixed Tier A parity: 1.94x (bytearray n=248), 1.28x (bytearray n=4096), 1.66x
     (bytearray n=6), 0.10x (pickle.dumps buffer-backed record n=248); the typed
     Cython call site.
 

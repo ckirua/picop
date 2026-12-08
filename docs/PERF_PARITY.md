@@ -4,7 +4,7 @@
 builtin expression (`session.compare` in `bench/`). A ratio below `1.00x` means `picop`
 is faster; above it, the builtin is.
 
-Current run (6 CI dumps (3.14, 3.14t, 3.15, 3.15t), pooled by the median of the runs): **723** Tier A cases across **53** public modules, **mean 0.79x**. 73 cases (10%) land above `1.02x`, and the only Core / `picop.hot` helper among them is `set_add` — every other loss is a Protocols or Runtime thin wrapper.
+Current run (6 CI dumps (3.14, 3.14t, 3.15, 3.15t), pooled by the median of the runs): **768** Tier A cases across **53** public modules, **mean 0.79x**. 72 cases (9%) land above `1.02x`, and the only Core / `picop.hot` helper among them is `set_add` — every other loss is a Protocols or Runtime thin wrapper.
 
 ## The rule
 
@@ -35,61 +35,61 @@ Protocols/Runtime names are a documented SDK surface.
 
 | Helper | Module | Ratio | Use instead | Why |
 |---|---|---|---|---|
-| `codec_strict_errors` | `cycodecs` | 15.88x | `codecs.lookup(enc).decode(b, 'strict')` | codec/error-handler bridge for extension authors |
-| `UnicodeWriter` | `cyunicode` | 6.18x | `iadd_build` | interning on the typed Cython path |
-| `interpreter_guard` | `cythread` | 4.09x | `lambda: None` | thin C-API wrapper |
-| `mod_import_object` | `cymodule` | 1.94x | `__import__(name)` | module plumbing for embedding code |
-| `long_as_ulonglong` | `cylong` | 1.83x | `int(x)` | hands Cython a C integer type |
-| `long_as_longlong` | `cylong` | 1.83x | `int(x)` | hands Cython a C integer type |
-| `codec_decode` | `cycodecs` | 1.70x | `lambda b, e, err: b.decode(e.decode(), (err or b'strict').decode())` | codec/error-handler bridge for extension authors |
-| `long_from_ulonglong` | `cylong` | 1.59x | `int(x)` | hands Cython a C integer type |
-| `long_from_longlong` | `cylong` | 1.58x | `int(x)` | hands Cython a C integer type |
-| `float_from_double` | `cyfloat` | 1.46x | `float(x)` | hands Cython a C ``double`` |
-| `float_as_double` | `cyfloat` | 1.46x | `float(x)` | hands Cython a C ``double`` |
-| `obj_as_fd` | `cyobject` | 1.40x | `x.fileno()` | last-resort bridge for unknown objects |
-| `codec_encode` | `cycodecs` | 1.35x | `lambda s, e, err: s.encode(e.decode(), (err or b'strict').decode())` | codec/error-handler bridge for extension authors |
-| `seq_count` | `cysequence` | 1.26x | `lambda o, v: o.count(v)` | works on any sequence, not just ``list`` |
-| `seqiter_new` | `cyiterobject` | 1.25x | `iter(x)` | thin C-API wrapper |
-| `codec_incremental_decoder` | `cycodecs` | 1.19x | `codecs.incremental_decoder(enc)` | codec/error-handler bridge for extension authors |
-| `seq_index` | `cysequence` | 1.14x | `lambda o, v: o.index(v)` | works on any sequence, not just ``list`` |
-| `long_as_ssize` | `cylong` | 1.13x | `int(x)` | hands Cython a C integer type |
-| `long_as_long` | `cylong` | 1.12x | `int(x)` | hands Cython a C integer type |
-| `num_as_ssize` | `cynumber` | 1.12x | `operator.index(x)` | protocol bridge for unknown number types |
-| `long_as_ulong` | `cylong` | 1.12x | `int(x)` | hands Cython a C integer type |
-| `codec_incremental_encoder` | `cycodecs` | 1.12x | `_inc_enc` | codec/error-handler bridge for extension authors |
-| `obj_type` | `cyobject` | 1.10x | `type(x)` | last-resort bridge for unknown objects |
+| `codec_strict_errors` | `cycodecs` | 19.52x | `codecs.lookup(enc).decode(b, 'strict')` | codec/error-handler bridge for extension authors |
+| `UnicodeWriter` | `cyunicode` | 6.04x | `iadd_build` | interning on the typed Cython path |
+| `interpreter_guard` | `cythread` | 3.94x | `lambda: None` | thin C-API wrapper |
+| `mod_import_object` | `cymodule` | 1.95x | `__import__(name)` | module plumbing for embedding code |
+| `long_as_ulonglong` | `cylong` | 1.80x | `int(x)` | hands Cython a C integer type |
+| `long_as_longlong` | `cylong` | 1.79x | `int(x)` | hands Cython a C integer type |
+| `codec_decode` | `cycodecs` | 1.56x | `lambda b, e, err: b.decode(e.decode(), (err or b'strict').decode())` | codec/error-handler bridge for extension authors |
+| `long_from_ulonglong` | `cylong` | 1.52x | `int(x)` | hands Cython a C integer type |
+| `long_from_longlong` | `cylong` | 1.50x | `int(x)` | hands Cython a C integer type |
+| `obj_as_fd` | `cyobject` | 1.47x | `x.fileno()` | last-resort bridge for unknown objects |
+| `float_from_double` | `cyfloat` | 1.40x | `float(x)` | hands Cython a C ``double`` |
+| `codec_encode` | `cycodecs` | 1.39x | `lambda s, e, err: s.encode(e.decode(), (err or b'strict').decode())` | codec/error-handler bridge for extension authors |
+| `float_as_double` | `cyfloat` | 1.38x | `float(x)` | hands Cython a C ``double`` |
+| `seqiter_new` | `cyiterobject` | 1.24x | `iter(x)` | thin C-API wrapper |
+| `seq_count` | `cysequence` | 1.23x | `lambda o, v: o.count(v)` | works on any sequence, not just ``list`` |
+| `long_as_ulong` | `cylong` | 1.14x | `int(x)` | hands Cython a C integer type |
+| `long_as_long` | `cylong` | 1.13x | `int(x)` | hands Cython a C integer type |
+| `long_as_ssize` | `cylong` | 1.12x | `int(x)` | hands Cython a C integer type |
+| `seq_index` | `cysequence` | 1.11x | `lambda o, v: o.index(v)` | works on any sequence, not just ``list`` |
+| `set_pop` | `cyset` | 1.11x | `s.pop()` | unchecked set mutation |
+| `num_as_ssize` | `cynumber` | 1.11x | `operator.index(x)` | protocol bridge for unknown number types |
+| `long_from_size` | `cylong` | 1.10x | `int(x)` | hands Cython a C integer type |
+| `codec_incremental_decoder` | `cycodecs` | 1.09x | `codecs.incremental_decoder(enc)` | codec/error-handler bridge for extension authors |
+| `obj_type` | `cyobject` | 1.09x | `type(x)` | last-resort bridge for unknown objects |
+| `long_from_long` | `cylong` | 1.09x | `int(x)` | hands Cython a C integer type |
 | `long_from_ssize` | `cylong` | 1.09x | `int(x)` | hands Cython a C integer type |
-| `func_set_closure` | `cyfunction` | 1.09x | `lambda fn, c: 0` | function defaults without the Python attribute machinery |
-| `set_pop` | `cyset` | 1.08x | `s.pop()` | unchecked set mutation |
-| `seq_slice` | `cysequence` | 1.08x | `x[a:b]` | works on any sequence, not just ``list`` |
-| `long_from_size` | `cylong` | 1.08x | `int(x)` | hands Cython a C integer type |
-| `set_add` | `cyset` | 1.07x | `s.add(v)` | unchecked set mutation |
-| `set_update` | `cyset` | 1.07x | `s.update(it)` | unchecked set mutation |
-| `obj_istrue` | `cyobject` | 1.07x | `bool(x)` | last-resort bridge for unknown objects |
-| `long_from_long` | `cylong` | 1.07x | `int(x)` | hands Cython a C integer type |
-| `long_from_ulong` | `cylong` | 1.06x | `int(x)` | hands Cython a C integer type |
-| `num_long` | `cynumber` | 1.06x | `int(x)` | protocol bridge for unknown number types |
-| `set_discard` | `cyset` | 1.05x | `s.discard(v)` | unchecked set mutation |
-| `obj_hasattr` | `cyobject` | 1.04x | `hasattr(x, name)` | last-resort bridge for unknown objects |
-| `seq_tuple` | `cysequence` | 1.04x | `tuple(x)` | works on any sequence, not just ``list`` |
+| `codec_incremental_encoder` | `cycodecs` | 1.08x | `_inc_enc` | codec/error-handler bridge for extension authors |
+| `num_long` | `cynumber` | 1.07x | `int(x)` | protocol bridge for unknown number types |
+| `long_from_ulong` | `cylong` | 1.07x | `int(x)` | hands Cython a C integer type |
+| `set_update` | `cyset` | 1.06x | `s.update(it)` | unchecked set mutation |
+| `call_twoargs` | `cycall` | 1.06x | `py_twoargs` | thin C-API wrapper |
+| `obj_istrue` | `cyobject` | 1.05x | `bool(x)` | last-resort bridge for unknown objects |
+| `set_add` | `cyset` | 1.05x | `s.add(v)` | unchecked set mutation |
+| `func_set_closure` | `cyfunction` | 1.05x | `lambda fn, c: 0` | function defaults without the Python attribute machinery |
+| `seq_slice` | `cysequence` | 1.05x | `x[a:b]` | works on any sequence, not just ``list`` |
+| `set_clear` | `cyset` | 1.05x | `s.clear()` | unchecked set mutation |
+| `seq_tuple` | `cysequence` | 1.05x | `tuple(x)` | works on any sequence, not just ``list`` |
+| `num_lshift` | `cynumber` | 1.05x | `a << b` | protocol bridge for unknown number types |
 | `long_from_double` | `cylong` | 1.04x | `int(x)` | hands Cython a C integer type |
-| `num_inplace_matmul` | `cynumber` | 1.04x | `operator.imatmul` | protocol bridge for unknown number types |
-| `num_divmod` | `cynumber` | 1.04x | `divmod(a, b)` | protocol bridge for unknown number types |
-| `ctxvar_reset` | `cycontextvars` | 1.04x | `var.reset(token)` | context-variable token plumbing |
 | `num_float` | `cynumber` | 1.04x | `float(x)` | protocol bridge for unknown number types |
-| `set_clear` | `cyset` | 1.03x | `s.clear()` | unchecked set mutation |
+| `num_matmul` | `cynumber` | 1.03x | `a @ b` | protocol bridge for unknown number types |
+| `set_discard` | `cyset` | 1.03x | `s.discard(v)` | unchecked set mutation |
 | `obj_getitem` | `cyobject` | 1.03x | `x[key]` | last-resort bridge for unknown objects |
-| `num_floordiv` | `cynumber` | 1.03x | `a // b` | protocol bridge for unknown number types |
-| `num_mul` | `cynumber` | 1.03x | `a * b` | protocol bridge for unknown number types |
-| `num_lshift` | `cynumber` | 1.03x | `a << b` | protocol bridge for unknown number types |
+| `list_set_item` | `cylist` | 1.03x | `lst[i] = value` | unchecked ``PyList`` mutation on a known list |
+| `num_pow` | `cynumber` | 1.03x | `pow(a, b)` | protocol bridge for unknown number types |
 | `num_add` | `cynumber` | 1.03x | `a + b` | protocol bridge for unknown number types |
 | `long_as_double` | `cylong` | 1.03x | `float(x)` | hands Cython a C integer type |
-| `num_inplace_truediv` | `cynumber` | 1.03x | `a /= b` | protocol bridge for unknown number types |
-| `obj_format` | `cyobject` | 1.03x | `format(x, spec)` | last-resort bridge for unknown objects |
-| `obj_str` | `cyobject` | 1.03x | `str(x)` | last-resort bridge for unknown objects |
-| `num_matmul` | `cynumber` | 1.03x | `a @ b` | protocol bridge for unknown number types |
-| `obj_size` | `cyobject` | 1.03x | `len(x)` | last-resort bridge for unknown objects |
-| `float_from_cstr` | `cyfloat` | 1.02x | `float(x)` | hands Cython a C ``double`` |
+| `num_or` | `cynumber` | 1.03x | `a | b` | protocol bridge for unknown number types |
+| `float_from_cstr` | `cyfloat` | 1.03x | `float(x)` | hands Cython a C ``double`` |
+| `obj_hasattr` | `cyobject` | 1.03x | `hasattr(x, name)` | last-resort bridge for unknown objects |
+| `obj_str` | `cyobject` | 1.02x | `str(x)` | last-resort bridge for unknown objects |
+| `num_rshift` | `cynumber` | 1.02x | `a >> b` | protocol bridge for unknown number types |
+| `num_mul` | `cynumber` | 1.02x | `a * b` | protocol bridge for unknown number types |
+| `ctxvar_reset` | `cycontextvars` | 1.02x | `var.reset(token)` | context-variable token plumbing |
+| `num_inplace_or` | `cynumber` | 1.02x | `a |= b` | protocol bridge for unknown number types |
 
 *(55 helpers. Ratios are the mean across each helper's Tier A cases; regenerate with `python scripts/perf_parity_report.py --update-doc`.)*
 
@@ -99,13 +99,12 @@ These win on most cases and lose on a narrow band. Keep them; know the crossover
 
 | Helper | Best case | Worst case |
 |---|---|---|
-| `hash_buffer` | 0.36x (`array.array('B') n=6`) | 2.25x (`memoryview n=256 (cached)`) |
-| `buf_eq` | 0.78x (`bytes↔ba`) | 1.06x (`ne`) |
-| `str_endswith` | 0.95x (`hit`) | 1.03x (`miss`) |
-| `str_startswith` | 0.96x (`hit`) | 1.03x (`miss`) |
-| `complex_real_as_double` | 0.62x (`Z.real`) | 1.70x (`int 7`) |
-| `pickle_buffer_from_object` | 0.10x (`pickle.dumps buffer-backed record n=248`) | 1.96x (`bytearray n=248`) |
-| `BytesWriter` | 0.03x (`no hint vs += `) | 5.86x (`no hint vs join`) |
+| `hash_buffer` | 0.38x (`array.array('B') n=6`) | 2.10x (`memoryview n=256 (cached)`) |
+| `frozendict_new` | 0.66x (`from frozendict`) | 1.05x (`from dict (4 items)`) |
+| `buf_eq` | 0.73x (`mv↔mv`) | 1.07x (`ne`) |
+| `complex_real_as_double` | 0.63x (`Z.real`) | 1.68x (`int 7`) |
+| `pickle_buffer_from_object` | 0.10x (`pickle.dumps buffer-backed record n=248`) | 1.94x (`bytearray n=248`) |
+| `BytesWriter` | 0.02x (`no hint vs += `) | 5.88x (`no hint vs join`) |
 
 ## Tier B (picop helper vs typed Cython cdef loop)
 
@@ -113,120 +112,116 @@ Only the cases that do **not** beat a typed Cython `cdef` loop are tabulated; th
 
 | Helper | Module | Ratio | Case |
 |---|---|---|---|
-| `buf_eq` | `cybuffer` | 14.18x | ne |
-| `tb_lineno` | `cytraceback` | 12.39x | default case |
-| `buf_eq` | `cybuffer` | 9.08x | bytes↔ba |
-| `num_eq` | `cynumber` | 6.53x | int↔float |
-| `UnicodeWriter` | `cyunicode` | 4.69x | N=500,000 parts |
-| `obj_eq` | `cyobject` | 3.65x | nan is nan |
-| `bytes_bytearray_eq` | `cybytes` | 3.05x | bytes→ba ne |
-| `num_eq` | `cynumber` | 2.41x | ne |
-| `long_eq` | `cylong` | 2.20x | ne |
-| `bytearray_eq` | `cybytearray` | 2.08x | ne short |
-| `bytes_bytearray_eq` | `cybytes` | 1.95x | bytes→ba eq |
-| `bytes_bytearray_eq` | `cybytes` | 1.86x | ba→bytes eq |
-| `bytearray_eq` | `cybytearray` | 1.75x | eq short |
-| `buf_check` | `cybuffer` | 1.74x | hit |
-| `dict_get` | `cydict` | 1.73x | hit symbol |
-| `seq_get` | `cysequence` | 1.68x | list[0] |
-| `float_eq` | `cyfloat` | 1.61x | ne |
-| `pickle_buffer_from_object` | `cypicklebuf` | 1.60x | default case |
-| `float_eq` | `cyfloat` | 1.57x | eq |
-| `bytes_eq` | `cybytes` | 1.38x | ne short |
-| `list_get` | `cylist` | 1.35x | index=0 |
-| `bytearray_ne` | `cybytearray` | 1.34x | ne short |
-| `buf_eq` | `cybuffer` | 1.28x | mv↔mv |
-| `seq_eq` | `cysequence` | 1.27x | list eq |
-| `obj_eq` | `cyobject` | 1.26x | int eq |
-| `seq_eq` | `cysequence` | 1.24x | tuple↔list eq |
-| `long_eq` | `cylong` | 1.22x | eq big |
-| `set_len` | `cyset` | 1.20x | n=4 |
+| `tb_lineno` | `cytraceback` | 35.17x | default case |
+| `buf_eq` | `cybuffer` | 11.36x | ne |
+| `buf_eq` | `cybuffer` | 6.77x | bytes↔ba |
+| `num_eq` | `cynumber` | 5.63x | int↔float |
+| `UnicodeWriter` | `cyunicode` | 5.19x | N=500,000 parts |
+| `obj_eq` | `cyobject` | 4.22x | nan is nan |
+| `seq_get` | `cysequence` | 2.75x | list[0] |
+| `map_check` | `cymapping` | 2.63x | hit |
+| `bytes_bytearray_eq` | `cybytes` | 2.60x | bytes→ba ne |
+| `num_check` | `cynumber` | 2.53x | hit |
+| `seq_len` | `cysequence` | 2.50x | n=4 |
+| `tuple_size` | `cytuple` | 2.15x | vs len |
+| `obj_eq` | `cyobject` | 2.11x | int eq |
+| `bytes_eq` | `cybytes` | 2.00x | ne short |
+| `bytearray_eq` | `cybytearray` | 1.93x | ne short |
+| `long_eq` | `cylong` | 1.91x | ne |
+| `num_eq` | `cynumber` | 1.90x | ne |
+| `buf_check` | `cybuffer` | 1.87x | hit |
+| `tuple_get_checked` | `cytuple` | 1.74x | index=0 |
+| `list_get_checked` | `cylist` | 1.72x | index=0 |
+| `dict_get` | `cydict` | 1.70x | hit symbol |
+| `bytes_bytearray_eq` | `cybytes` | 1.57x | bytes→ba eq |
+| `obj_type` | `cyobject` | 1.55x | str |
+| `bytes_bytearray_eq` | `cybytes` | 1.54x | ba→bytes eq |
+| `conv_cstr_to_double` | `cyconversion` | 1.48x | pi |
+| `list_get` | `cylist` | 1.44x | index=0 |
+| `long_eq` | `cylong` | 1.43x | eq big |
+| `seq_eq` | `cysequence` | 1.42x | tuple↔list eq |
+| `pickle_buffer_from_object` | `cypicklebuf` | 1.31x | default case |
+| `seq_eq` | `cysequence` | 1.24x | list eq |
+| `bytearray_eq` | `cybytearray` | 1.23x | eq short |
+| `float_check` | `cyfloat` | 1.20x | hit |
 | `seq_eq` | `cysequence` | 1.19x | list ne |
-| `list_get_checked` | `cylist` | 1.19x | index=0 |
-| `seq_len` | `cysequence` | 1.18x | n=4 |
-| `frozendict_check` | `cyfrozendict` | 1.18x | hit |
-| `obj_type` | `cyobject` | 1.15x | str |
-| `bytearray_len` | `cybytearray` | 1.13x | small |
-| `tuple_get_checked` | `cytuple` | 1.13x | index=0 |
-| `list_check` | `cylist` | 1.12x | list |
-| `memoryview_check` | `cymemoryview` | 1.12x | hit |
-| `warn_ex` | `cywarnings` | 1.12x | default case |
-| `map_eq` | `cymapping` | 1.11x | dict ne |
-| `bytes_check` | `cybytes` | 1.11x | bytes |
-| `frozendict_check_exact` | `cyfrozendict` | 1.11x | hit |
-| `gc_is_enabled` | `cygc` | 1.10x | flag read |
-| `call_twoargs` | `cycall` | 1.10x | two args |
-| `dt_date_check` | `cydatetime` | 1.10x | date |
-| `unicode_eq` | `cyunicode` | 1.10x | ascii eq |
-| `tuple_check_exact` | `cytuple` | 1.10x | tuple |
-| `map_eq` | `cymapping` | 1.10x | dict eq |
-| `list_eq` | `cylist` | 1.09x | eq small |
-| `long_eq` | `cylong` | 1.09x | eq small |
-| `codec_known` | `cycodecs` | 1.09x | utf-8 |
-| `tuple_eq` | `cytuple` | 1.08x | ne small |
-| `list_eq` | `cylist` | 1.07x | ne small |
-| `set_eq` | `cyset` | 1.06x | ne small |
-| `bytes_len` | `cybytes` | 1.06x | small |
-| `str_is` | `cystr` | 1.06x | exact |
-| `set_eq` | `cyset` | 1.05x | eq small |
-| `anydict_len` | `cyfrozendict` | 1.05x | dict |
-| `dict_eq` | `cydict` | 1.05x | eq small |
-| `dict_eq` | `cydict` | 1.04x | ne small |
+| `complex_check` | `cycomplex` | 1.18x | hit |
+| `buf_eq` | `cybuffer` | 1.16x | mv↔mv |
+| `ansi_bold` | `cyansi` | 1.16x | on |
+| `call_twoargs` | `cycall` | 1.15x | two args |
+| `codec_known` | `cycodecs` | 1.13x | utf-8 |
+| `long_check` | `cylong` | 1.08x | hit |
+| `call_noargs` | `cycall` | 1.07x | no args |
+| `bytearray_ne` | `cybytearray` | 1.07x | ne short |
+| `map_eq` | `cymapping` | 1.06x | dict eq |
+| `tuple_get` | `cytuple` | 1.06x | index=2 |
+| `call_onearg` | `cycall` | 1.05x | one arg |
+| `frozendict_check` | `cyfrozendict` | 1.05x | hit |
+| `map_eq` | `cymapping` | 1.04x | dict ne |
+| `warn_ex` | `cywarnings` | 1.04x | default case |
+| `dict_eq` | `cydict` | 1.04x | eq small |
+| `uutf8_bytes` | `cyunicode` | 1.04x | short |
+| `list_eq` | `cylist` | 1.04x | eq small |
 | `bytearray_eq` | `cybytearray` | 1.03x | eq 1KiB |
-| `array_len` | `cyarray` | 1.03x | small i |
-| `frozenset_eq` | `cyset` | 1.03x | eq |
-| `call_onearg` | `cycall` | 1.03x | one arg |
-| `long_check` | `cylong` | 1.03x | hit |
-| `num_check` | `cynumber` | 1.02x | hit |
-| `tuple_get` | `cytuple` | 1.02x | index=0 |
-| `frozenset_eq` | `cyset` | 1.02x | ne |
-| `list_eq` | `cylist` | 1.02x | eq n=64 |
-| `bytearray_check_exact` | `cybytearray` | 1.02x | bytearray |
-| `slice_eq` | `cyslice` | 1.02x | ne |
-| `tuple_eq` | `cytuple` | 1.01x | eq n=64 |
-| `str_ge` | `cystr` | 1.01x | ge eq |
-| `anydict_check` | `cyfrozendict` | 1.01x | frozendict |
-| `slice_check` | `cyslice` | 1.01x | hit |
-| `BytesWriter` | `cybytes` | 1.01x | no hint vs hint (grow path) |
-| `str_lt` | `cystr` | 1.01x | lt |
-| `int_eq` | `cylong` | 1.00x | eq |
-| `tb_lasti` | `cytraceback` | 1.00x | default case |
-| `tuple_get` | `cytuple` | 1.00x | index=2 |
+| `list_eq` | `cylist` | 1.03x | ne small |
+| `range_eq` | `cyrange` | 1.02x | eq |
+| `set_eq` | `cyset` | 1.02x | ne small |
+| `dict_check` | `cydict` | 1.02x | dict |
+| `method_eq` | `cymethod` | 1.02x | same bound |
+| `frozenset_eq` | `cyset` | 1.02x | eq |
+| `tb_lasti` | `cytraceback` | 1.02x | default case |
+| `dict_eq` | `cydict` | 1.01x | ne small |
+| `str_check_exact` | `cystr` | 1.01x | str |
+| `str_is` | `cystr` | 1.01x | exact |
+| `str_len` | `cystr` | 1.01x | short |
+| `bytes_len` | `cybytes` | 1.01x | small |
+| `bytes_check_exact` | `cybytes` | 1.01x | bytes |
+| `memoryview_check` | `cymemoryview` | 1.01x | hit |
+| `frozendict_check` | `cyfrozendict` | 1.01x | dict miss |
+| `tb_depth` | `cytraceback` | 1.01x | default case |
 | `dict_contains` | `cydict` | 1.00x | hit |
-| `unicode_eq` | `cyunicode` | 1.00x | non-ascii eq |
-| `deque_eq` | `cydeque` | 1.00x | ne small |
-| `str_eq` | `cystr` | 1.00x | eq ascii |
-| `bytes_ne` | `cybytes` | 1.00x | ne 1KiB |
-| `anydict_check` | `cyfrozendict` | 1.00x | dict |
-| `str_le` | `cystr` | 1.00x | le eq |
-| `call_noargs` | `cycall` | 1.00x | no args |
+| `array_len` | `cyarray` | 1.00x | small i |
+| `list_len` | `cylist` | 1.00x | n=4 |
+| `list_eq` | `cylist` | 1.00x | eq n=64 |
+| `frozenset_eq` | `cyset` | 1.00x | ne |
+| `tuple_eq` | `cytuple` | 1.00x | eq n=64 |
+| `type_check` | `cytype` | 1.00x | hit |
+| `str_check` | `cystr` | 1.00x | str |
+| `bytes_check` | `cybytes` | 1.00x | bytes |
+| `method_eq` | `cymethod` | 1.00x | diff self |
+| `set_eq` | `cyset` | 1.00x | eq small |
+| `obj_len` | `cyobject` | 1.00x | tuple |
+| `tuple_check` | `cytuple` | 1.00x | tuple |
+| `str_lt` | `cystr` | 1.00x | lt |
 | `deque_eq` | `cydeque` | 1.00x | eq n=64 |
-| `dict_check` | `cydict` | 1.00x | dict |
-| `marshal_dumps` | `cymarshal` | 1.00x | dict |
-| `bytes_check_exact` | `cybytes` | 1.00x | bytes |
-| `frozendict_check` | `cyfrozendict` | 1.00x | dict miss |
-| `str_eq` | `cystr` | 1.00x | equal |
-| `ansi_bold` | `cyansi` | 1.00x | on |
-| `uutf8_bytes` | `cyunicode` | 0.99x | short |
-| `type_check` | `cytype` | 0.99x | hit |
-| `deque_eq` | `cydeque` | 0.99x | eq small |
-| `tuple_check` | `cytuple` | 0.99x | tuple |
-| `slice_eq` | `cyslice` | 0.99x | eq |
-| `str_check_exact` | `cystr` | 0.99x | str |
-| `bool_check` | `cybool` | 0.98x | hit |
-| `context_eq` | `cycontextvars` | 0.98x | ne values |
-| `range_eq` | `cyrange` | 0.98x | eq |
+| `slice_eq` | `cyslice` | 1.00x | eq |
+| `bytearray_len` | `cybytearray` | 1.00x | small |
+| `set_len` | `cyset` | 1.00x | n=4 |
+| `array_check` | `cyarray` | 1.00x | array |
+| `list_check` | `cylist` | 0.99x | list |
+| `tuple_check_exact` | `cytuple` | 0.99x | tuple |
+| `tuple_get` | `cytuple` | 0.99x | index=0 |
+| `range_eq` | `cyrange` | 0.99x | equiv span |
+| `tuple_eq` | `cytuple` | 0.99x | ne small |
+| `bytearray_check_exact` | `cybytearray` | 0.99x | bytearray |
+| `slice_eq` | `cyslice` | 0.99x | ne |
+| `context_eq` | `cycontextvars` | 0.99x | ne values |
+| `deque_eq` | `cydeque` | 0.98x | ne small |
+| `range_eq` | `cyrange` | 0.98x | ne |
+| `anydict_check` | `cyfrozendict` | 0.98x | dict |
 | `str_gt` | `cystr` | 0.98x | gt |
-| `range_eq` | `cyrange` | 0.97x | equiv span |
-| `range_eq` | `cyrange` | 0.96x | ne |
-| `array_check` | `cyarray` | 0.96x | array |
-| `context_eq` | `cycontextvars` | 0.96x | eq values |
-| `bytearray_check` | `cybytearray` | 0.96x | bytearray |
-| `anydict_len` | `cyfrozendict` | 0.96x | frozendict |
-| `map_check` | `cymapping` | 0.95x | hit |
-| `uintern` | `cyunicode` | 0.95x | already |
+| `uintern` | `cyunicode` | 0.98x | already |
+| `marshal_dumps` | `cymarshal` | 0.98x | dict |
+| `bytes_ne` | `cybytes` | 0.98x | ne 1KiB |
+| `context_eq` | `cycontextvars` | 0.98x | eq values |
+| `frozendict_check_exact` | `cyfrozendict` | 0.97x | hit |
+| `deque_eq` | `cydeque` | 0.97x | eq small |
+| `BytesWriter` | `cybytes` | 0.97x | no hint vs hint (grow path) |
+| `slice_check` | `cyslice` | 0.97x | hit |
+| `gc_is_enabled` | `cygc` | 0.97x | flag read |
+| `cell_eq` | `cycellobject` | 0.96x | same value |
 
-*115 of 227 Tier B cases win, median 0.31x (best: `bytes_contains` 0.03x, `bytearray_contains` 0.03x, `ansi_bg8` 0.03x, `ansi_fg8` 0.03x, `cell_check` 0.04x).*
+*131 of 239 Tier B cases win, median 0.24x (best: `dict_eq` 0.02x, `capsule_check_exact` 0.02x, `cell_check` 0.02x, `seqiter_check` 0.02x, `tuple_eq` 0.03x).*
 
 ## Why not a runtime warning
 

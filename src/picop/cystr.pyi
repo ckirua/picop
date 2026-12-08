@@ -68,9 +68,6 @@ def str_endswith(s: str, suffix: str) -> bool:
 
     Notes
     -----
-    Mixed Tier A parity: 0.95x (hit), 1.03x (miss); ``PyUnicode_GET_LENGTH`` on a
-    known compact ``str``.
-
     Uses 1BYTE ``memcmp`` or Tailmatch depending on kind.
     """
     ...
@@ -132,9 +129,6 @@ def str_startswith(s: str, prefix: str) -> bool:
 
     Notes
     -----
-    Mixed Tier A parity: 0.96x (hit), 1.03x (miss); ``PyUnicode_GET_LENGTH`` on a
-    known compact ``str``.
-
     Uses 1BYTE ``memcmp`` or Tailmatch depending on kind.
     """
     ...

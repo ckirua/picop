@@ -98,7 +98,7 @@ def obj_as_fd(o: object) -> int:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``x.fileno()`` (Tier A 1.40x); last-
+    Slower than the plain-Python equivalent ``x.fileno()`` (Tier A 1.47x); last-
     resort bridge for unknown objects.
 
     On error raises — do not treat the result as a boolean success flag.
@@ -114,13 +114,7 @@ def obj_iter(o: object) -> object:
     ...
 
 def obj_format(obj: object, format_spec: object) -> object:
-    """Return ``format(obj, format_spec)`` via ``PyObject_Format``.
-
-    Notes
-    -----
-    Slower than the plain-Python equivalent ``format(x, spec)`` (Tier A 1.03x);
-    last-resort bridge for unknown objects.
-    """
+    """Return ``format(obj, format_spec)`` via ``PyObject_Format``."""
     ...
 
 def obj_setattr_cstr(o: object, name: bytes, v: object) -> int:
@@ -171,7 +165,7 @@ def obj_hasattr(o: object, name: object) -> bool:
     Notes
     -----
     Slower than the plain-Python equivalent ``hasattr(x, name)`` (Tier A
-    1.04–1.05x); last-resort bridge for unknown objects.
+    1.02–1.03x); last-resort bridge for unknown objects.
     """
     ...
 
@@ -192,7 +186,7 @@ def obj_istrue(o: object) -> bool:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``bool(x)`` (Tier A 1.07–1.07x); last-
+    Slower than the plain-Python equivalent ``bool(x)`` (Tier A 1.04–1.06x); last-
     resort bridge for unknown objects.
     """
     ...
@@ -202,13 +196,7 @@ def obj_len(o: object) -> int:
     ...
 
 def obj_size(o: object) -> int:
-    """Return ``Py_SIZE``-style length via ``PyObject_Size`` (alias of ``obj_len``).
-
-    Notes
-    -----
-    Slower than the plain-Python equivalent ``len(x)`` (Tier A 1.03x); last-resort
-    bridge for unknown objects.
-    """
+    """Return ``Py_SIZE``-style length via ``PyObject_Size`` (alias of ``obj_len``)."""
     ...
 
 def obj_str(o: object) -> object:
@@ -216,7 +204,7 @@ def obj_str(o: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``str(x)`` (Tier A 1.03x); last-resort
+    Slower than the plain-Python equivalent ``str(x)`` (Tier A 1.02x); last-resort
     bridge for unknown objects.
     """
     ...
@@ -226,7 +214,7 @@ def obj_type(o: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``type(x)`` (Tier A 1.10x); last-resort
+    Slower than the plain-Python equivalent ``type(x)`` (Tier A 1.09x); last-resort
     bridge for unknown objects.
     """
     ...

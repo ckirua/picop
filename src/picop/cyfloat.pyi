@@ -27,7 +27,7 @@ def float_as_double(pyfloat: object) -> float:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``float(x)`` (Tier A 1.40–1.51x); hands
+    Slower than the plain-Python equivalent ``float(x)`` (Tier A 1.36–1.41x); hands
     Cython a C ``double``.
     """
     ...
@@ -37,7 +37,7 @@ def float_from_double(v: float) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``float(x)`` (Tier A 1.46x); hands
+    Slower than the plain-Python equivalent ``float(x)`` (Tier A 1.40x); hands
     Cython a C ``double``.
     """
     ...
@@ -47,7 +47,7 @@ def float_from_cstr(s: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``float(x)`` (Tier A 1.02x); hands
+    Slower than the plain-Python equivalent ``float(x)`` (Tier A 1.03x); hands
     Cython a C ``double``.
     """
     ...

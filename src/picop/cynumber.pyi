@@ -19,13 +19,7 @@ def num_eq(a: object, b: object) -> bool:
     ...
 
 def num_floordiv(o1: object, o2: object) -> object:
-    """Return ``o1 // o2`` via ``PyNumber_FloorDivide``.
-
-    Notes
-    -----
-    Slower than the plain-Python equivalent ``a // b`` (Tier A 1.03x); protocol
-    bridge for unknown number types.
-    """
+    """Return ``o1 // o2`` via ``PyNumber_FloorDivide``."""
     ...
 
 def num_sub(o1: object, o2: object) -> object:
@@ -43,13 +37,7 @@ def num_matmul(o1: object, o2: object) -> object:
     ...
 
 def num_divmod(o1: object, o2: object) -> object:
-    """Return ``divmod(o1, o2)`` via ``PyNumber_Divmod``.
-
-    Notes
-    -----
-    Slower than the plain-Python equivalent ``divmod(a, b)`` (Tier A 1.04x);
-    protocol bridge for unknown number types.
-    """
+    """Return ``divmod(o1, o2)`` via ``PyNumber_Divmod``."""
     ...
 
 def num_pos(o: object) -> object:
@@ -65,13 +53,19 @@ def num_lshift(o1: object, o2: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``a << b`` (Tier A 1.03x); protocol
+    Slower than the plain-Python equivalent ``a << b`` (Tier A 1.05x); protocol
     bridge for unknown number types.
     """
     ...
 
 def num_rshift(o1: object, o2: object) -> object:
-    """Return ``o1 >> o2`` via ``PyNumber_Rshift``."""
+    """Return ``o1 >> o2`` via ``PyNumber_Rshift``.
+
+    Notes
+    -----
+    Slower than the plain-Python equivalent ``a >> b`` (Tier A 1.02x); protocol
+    bridge for unknown number types.
+    """
     ...
 
 def num_xor(o1: object, o2: object) -> object:
@@ -79,7 +73,13 @@ def num_xor(o1: object, o2: object) -> object:
     ...
 
 def num_or(o1: object, o2: object) -> object:
-    """Return ``o1 | o2`` via ``PyNumber_Or``."""
+    """Return ``o1 | o2`` via ``PyNumber_Or``.
+
+    Notes
+    -----
+    Slower than the plain-Python equivalent ``a | b`` (Tier A 1.03x); protocol
+    bridge for unknown number types.
+    """
     ...
 
 def num_inplace_add(o1: object, o2: object) -> object:
@@ -95,13 +95,7 @@ def num_inplace_mul(o1: object, o2: object) -> object:
     ...
 
 def num_inplace_matmul(o1: object, o2: object) -> object:
-    """Return in-place ``o1 @= o2`` result via ``PyNumber_InPlaceMatrixMultiply``.
-
-    Notes
-    -----
-    Slower than the plain-Python equivalent ``operator.imatmul`` (Tier A 1.04x);
-    protocol bridge for unknown number types.
-    """
+    """Return in-place ``o1 @= o2`` result via ``PyNumber_InPlaceMatrixMultiply``."""
     ...
 
 def num_inplace_floordiv(o1: object, o2: object) -> object:
@@ -109,13 +103,7 @@ def num_inplace_floordiv(o1: object, o2: object) -> object:
     ...
 
 def num_inplace_truediv(o1: object, o2: object) -> object:
-    """Return in-place ``o1 /= o2`` result via ``PyNumber_InPlaceTrueDivide``.
-
-    Notes
-    -----
-    Slower than the plain-Python equivalent ``a /= b`` (Tier A 1.03x); protocol
-    bridge for unknown number types.
-    """
+    """Return in-place ``o1 /= o2`` result via ``PyNumber_InPlaceTrueDivide``."""
     ...
 
 def num_inplace_mod(o1: object, o2: object) -> object:
@@ -143,7 +131,13 @@ def num_inplace_xor(o1: object, o2: object) -> object:
     ...
 
 def num_inplace_or(o1: object, o2: object) -> object:
-    """Return in-place ``o1 |= o2`` result via ``PyNumber_InPlaceOr``."""
+    """Return in-place ``o1 |= o2`` result via ``PyNumber_InPlaceOr``.
+
+    Notes
+    -----
+    Slower than the plain-Python equivalent ``a |= b`` (Tier A 1.02x); protocol
+    bridge for unknown number types.
+    """
     ...
 
 def num_float(o: object) -> object:
@@ -179,7 +173,7 @@ def num_as_ssize(o: object, exc: object | None = None) -> int:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``operator.index(x)`` (Tier A 1.12x);
+    Slower than the plain-Python equivalent ``operator.index(x)`` (Tier A 1.11x);
     protocol bridge for unknown number types.
     """
     ...
@@ -193,7 +187,7 @@ def num_long(o: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``int(x)`` (Tier A 1.06x); protocol
+    Slower than the plain-Python equivalent ``int(x)`` (Tier A 1.07x); protocol
     bridge for unknown number types.
     """
     ...
@@ -207,7 +201,7 @@ def num_mul(o1: object, o2: object) -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``a * b`` (Tier A 1.03x); protocol
+    Slower than the plain-Python equivalent ``a * b`` (Tier A 1.02x); protocol
     bridge for unknown number types.
     """
     ...
@@ -217,7 +211,13 @@ def num_neg(o: object) -> object:
     ...
 
 def num_pow(o1: object, o2: object, o3: object | None = None) -> object:
-    """Return ``pow(o1, o2)`` (``PyNumber_Power``), with optional modulus ``o3``."""
+    """Return ``pow(o1, o2)`` (``PyNumber_Power``), with optional modulus ``o3``.
+
+    Notes
+    -----
+    Slower than the plain-Python equivalent ``pow(a, b)`` (Tier A 1.03x); protocol
+    bridge for unknown number types.
+    """
     ...
 
 def num_truediv(o1: object, o2: object) -> object:

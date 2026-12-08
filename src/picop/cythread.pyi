@@ -9,7 +9,7 @@ def interpreter_guard() -> object:
 
     Notes
     -----
-    Slower than the plain-Python equivalent ``lambda: None`` (Tier A 4.09x); the
+    Slower than the plain-Python equivalent ``lambda: None`` (Tier A 3.94x); the
     typed Cython call site.
     """
     ...

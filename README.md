@@ -163,6 +163,19 @@ See [`bench/BENCH.md`](bench/BENCH.md). Quick Tier A run:
 ./bench/small.sh
 ```
 
+## Lint: find builtins picop can replace
+
+`scripts/picop_lint.py` flags builtin/expression forms in hot code where a picop helper is the measured-faster choice. It never suggests helpers that lose (e.g. `dict_get` vs `dict.get`), and it skips files that already import picop.
+
+```bash
+python scripts/picop_lint.py your_package/
+```
+
+- Fires only inside loops / comprehensions (`--all` drops the gate) and only when the operand type is resolvable (annotation, `isinstance` guard, or literal).
+- Suppress a line with `# picop-lint: ignore`.
+- Exit 0 when clean, 1 on findings; `--json` for machine-readable output.
+- Rule table: [`scripts/picop_lint_rules.py`](scripts/picop_lint_rules.py); every rule is gated on the pooled 3.13.1 CI benchmarks.
+
 ## Docs
 
 **User documentation:** [https://ckirua.github.io/picop/](https://ckirua.github.io/picop/) (Sphinx; sources under [`doc/`](doc/)). Local build: `pip install -e ".[docs]" --no-build-isolation` then `cd doc && make html`.

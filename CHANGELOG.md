@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **`scripts/picop_lint.py` (builtin-vs-helper migration advisor):** zero-dependency AST linter that flags `len(x)`, `x in y`, `==`/`!=`, `dict.get`/`setdefault`, `list.append`, `bytes.startswith`/`endswith`, and `x[i]` forms where a picop helper is the measured-faster choice. Conservative by design: 29 rules, each gated on pooled 3.13.1 CI benchmark ratios (< 1.0x median) and the `docs/PERF_PARITY.md` always-slower table; helpers that lose or flip case-to-case (`dict_get`, `set_add`, `str_len`, `str_contains`, …) never fire. Findings are limited to hot contexts (loops / comprehensions; `--all` drops the gate) and only when the operand type resolves (annotation, `isinstance` guard, or literal); files that already import picop are skipped wholesale. Suppress per-line with `# picop-lint: ignore`. `tests/test_picop_lint.py` guards rule integrity (no loser helpers, all helpers present in the barrel) and checker behavior.
+
 ## [3.13.1] — 2026-12-08 — Measured consumer migration catalog
 
 ### Documentation
